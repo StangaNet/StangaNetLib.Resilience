@@ -2,7 +2,7 @@
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Resilience/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Resilience/actions/workflows/main.yml)
 ![NuGet](https://img.shields.io/badge/nuget-1.0.2-blue)
-![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 Cross-cutting resilience library that wraps `Microsoft.Extensions.Resilience` (Polly v8) to execute operations through named pipelines. Failures (retry exhaustion, circuit open, timeout, cancellation, unexpected exceptions) become `Result` / `Result<T>` from [`StangaNetLib.Core`](https://github.com/StangaNet/StangaNetLib.Core).
 
@@ -11,7 +11,7 @@ Cross-cutting resilience library that wraps `Microsoft.Extensions.Resilience` (P
 - **Functional failures**: expected resilience outcomes map to `ResilienceErrors`, not exceptions.
 - **Domain-centric**: organized by purpose (`Execution`, `Settings`, `Errors`).
 - **Validated options**: `ResilienceSettingsValidator` fails fast on invalid pipeline config.
-- **Modern .NET**: `net8.0` / `net9.0` / `net10.0`, nullable reference types, documented public API.
+- **Modern .NET**: `net10.0` / `net11.0`, nullable reference types, documented public API.
 
 ## Installation
 
@@ -30,6 +30,15 @@ The package is hosted on **GitHub Packages** (pulls `StangaNetLib.Core` from the
 <!-- .csproj -->
 <PackageReference Include="StangaNetLib.Resilience" Version="1.0.2" />
 ```
+
+## Supported frameworks
+
+| Package version | Target frameworks | Status |
+|---|---|---|
+| 2.x | `net10.0`, `net11.0` | Active |
+| 1.x (last: 1.0.2) | `net8.0`, `net9.0`, `net10.0` | Deprecated — no further updates, including security fixes |
+
+.NET 8 and .NET 9 reached end of support on November 10, 2026. Projects that still target them can keep using `StangaNetLib.Resilience` 1.0.2; every new release targets .NET 10 and .NET 11 only.
 
 See [CHANGELOG.md](./CHANGELOG.md) for release history.
 
@@ -81,7 +90,7 @@ public class OrderService(IResilientExecutor executor)
 
 On push/PR to `main` and `workflow_dispatch`, the shared StangaNet workflow:
 
-1. Restores, builds, and tests on .NET 8 and .NET 9
+1. Restores, builds, and tests on .NET 10 and .NET 11
 2. Packs the NuGet package (with symbols)
 3. Publishes to GitHub Packages outside pull requests
 4. Uploads the `.nupkg` as a build artifact
